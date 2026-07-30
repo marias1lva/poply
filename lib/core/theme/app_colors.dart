@@ -1,30 +1,25 @@
 import 'package:flutter/material.dart';
 
-// Cores do design system do Poply.
-
-// Centralizar aqui evita valores de cor "soltos" espalhados pelas telas
-// e facilita ajustar o design system inteiro em um único lugar.
 class AppColors {
-  AppColors._(); // impede que essa classe seja instanciada
+  AppColors._();
 
-  // Cores de marca
-  static const Color primary = Color(0xFFFF5C8A); // rosa
-  static const Color accent = Color(0xFFFFD84D); // amarelo
+  static const Color primary = Color(0xFFFF5C8A); // rosa pop
+  static const Color accent = Color(0xFFFFD84D); // amarelo vivo
+  static const Color extra = Color(0xFFA855F7); // roxo vibrante
 
-  // Pastéis
-  static const Color pastelBlue = Color(0xFFB5E2FA);
-  static const Color pastelPurple = Color(0xFFCFBAF0);
-  static const Color pastelGreen = Color(0xFFB8F0CF);
+  static const Color moviesPastel = Color(0xFFB5E2FA); // azul baby — Filmes
+  static const Color seriesPastel = Color(0xFFCFBAF0); // lavanda — Séries
+  static const Color booksPastel = Color(0xFFB8F0CF); // verde menta — Livros
+  static const Color musicPastel = Color(0xFFFFD6E7); // rosa claro — Músicas
 
-  // Light mode
   static const Color lightBackground = Color(0xFFFAFAF7);
+  static const Color lightCard = Color(0xFFF0EDE6);
   static const Color lightText = Color(0xFF1A1A1A);
 
-  // Dark mode
   static const Color darkBackground = Color(0xFF0F0F13);
+  static const Color darkCard = Color(0xFF1A1A22);
   static const Color darkText = Color(0xFFF0EEE8);
 
-  // Bordas e sombras (estilo neo-brutalista)
   static const Color borderLight = Color(0xFF1A1A1A);
   static const Color shadowLight = Color(0xFF1A1A1A);
   static const Color shadowDark = Color(0xFFFF5C8A); // sombra vira rosa no dark
