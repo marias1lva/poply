@@ -10,6 +10,9 @@ import 'poply_colors.dart';
 ///
 /// Nenhum widget deve usar `AppColors.algumaCor` direto: os widgets leem
 /// `context.poplyColors`, que já entrega a versão certa para o modo atual.
+///
+/// Paleta atual: "Papel & Tinta", um caderno de colecionador. Papel creme,
+/// tinta índigo no lugar do preto puro e cores de adesivo.
 class AppColors {
   AppColors._();
 
@@ -17,22 +20,28 @@ class AppColors {
   // 1. Paleta crua
   // ---------------------------------------------------------------------------
 
-  static const Color _pink = Color(0xFFFF5C8A); // rosa pop
-  static const Color _yellow = Color(0xFFFFD84D); // amarelo vivo
-  static const Color _purple = Color(0xFFA855F7); // roxo vibrante
-  static const Color _ink = Color(0xFF1A1A1A); // preto
-  static const Color _white = Color(0xFFFFFFFF);
+  // Base
+  static const Color _ink = Color(0xFF1F1B3A); // tinta: índigo bem escuro
+  static const Color _paper = Color(0xFFFBF5E9); // papel creme
+  static const Color _foldedPaper = Color(0xFFF2E8D2); // papel dobrado
+  static const Color _inkMuted = Color(0xFF5E5878); // texto secundário
 
-  static const Color _babyBlue = Color(0xFFB5E2FA); // Filmes
-  static const Color _lavender = Color(0xFFCFBAF0); // Séries
-  static const Color _mint = Color(0xFFB8F0CF); // Livros
-  static const Color _lightPink = Color(0xFFFFD6E7); // Músicas
+  // Cores vivas
+  static const Color _tomato = Color(0xFFFF6A3D); // tomate
+  static const Color _mustard = Color(0xFFFFC83D); // mostarda
+  static const Color _indigo = Color(0xFF7A86F5); // anil
 
-  static const Color _paper = Color(0xFFFAFAF7); // fundo light
-  static const Color _sand = Color(0xFFF0EDE6); // card light
-  static const Color _night = Color(0xFF0F0F13); // fundo dark
-  static const Color _graphite = Color(0xFF1A1A22); // card dark
-  static const Color _bone = Color(0xFFF0EEE8); // texto dark
+  // Categorias
+  static const Color _peach = Color(0xFFFFC6AE); // Filmes
+  static const Color _lightIndigo = Color(0xFFC3CBFF); // Séries
+  static const Color _sage = Color(0xFFCDE5B0); // Livros
+  static const Color _lilac = Color(0xFFE3CCFF); // Músicas
+
+  // Dark: "noite de cinema"
+  static const Color _night = Color(0xFF16132B); // fundo dark
+  static const Color _charcoal = Color(0xFF252140); // card dark
+  static const Color _nightInk = Color(0xFF0A0816); // borda dark (opção A)
+  static const Color _paperMuted = Color(0xFFB9B3D6); // texto secundário dark
 
   // ---------------------------------------------------------------------------
   // 2. Papéis no light e no dark
@@ -40,35 +49,40 @@ class AppColors {
 
   static const PoplyColors light = PoplyColors(
     background: _paper,
-    card: _sand,
+    card: _foldedPaper,
     text: _ink,
+    textMuted: _inkMuted,
     border: _ink,
     shadow: _ink,
-    primary: _pink,
-    onPrimary: _white,
-    accent: _yellow,
-    extra: _purple,
-    movies: _babyBlue,
-    series: _lavender,
-    books: _mint,
-    music: _lightPink,
+    primary: _tomato,
+    // Tinta em cima do tomate: o branco não tem contraste suficiente.
+    onPrimary: _ink,
+    accent: _mustard,
+    extra: _indigo,
+    movies: _peach,
+    series: _lightIndigo,
+    books: _sage,
+    music: _lilac,
     onPastel: _ink,
   );
 
   static const PoplyColors dark = PoplyColors(
     background: _night,
-    card: _graphite,
-    text: _bone,
-    border: _bone,
-    shadow: _pink, // no dark, a sombra vira rosa
-    primary: _pink,
-    onPrimary: _white,
-    accent: _yellow,
-    extra: _purple,
-    movies: _babyBlue,
-    series: _lavender,
-    books: _mint,
-    music: _lightPink,
+    card: _charcoal,
+    text: _paper,
+    textMuted: _paperMuted,
+    // Borda escura também no dark: os cards parecem adesivos e a sombra
+    // tomate faz o contorno.
+    border: _nightInk,
+    shadow: _tomato,
+    primary: _tomato,
+    onPrimary: _ink,
+    accent: _mustard,
+    extra: _indigo,
+    movies: _peach,
+    series: _lightIndigo,
+    books: _sage,
+    music: _lilac,
     onPastel: _ink,
   );
 }

@@ -16,6 +16,7 @@ class PoplyColors extends ThemeExtension<PoplyColors> {
     required this.background,
     required this.card,
     required this.text,
+    required this.textMuted,
     required this.border,
     required this.shadow,
     required this.primary,
@@ -37,6 +38,9 @@ class PoplyColors extends ThemeExtension<PoplyColors> {
 
   /// Texto principal, usado sobre [background] e [card].
   final Color text;
+
+  /// Texto secundário (datas, legendas), mais clarinho que [text].
+  final Color textMuted;
 
   /// Contorno sólido do estilo neo-brutalist.
   final Color border;
@@ -74,6 +78,7 @@ class PoplyColors extends ThemeExtension<PoplyColors> {
     Color? background,
     Color? card,
     Color? text,
+    Color? textMuted,
     Color? border,
     Color? shadow,
     Color? primary,
@@ -90,6 +95,7 @@ class PoplyColors extends ThemeExtension<PoplyColors> {
       background: background ?? this.background,
       card: card ?? this.card,
       text: text ?? this.text,
+      textMuted: textMuted ?? this.textMuted,
       border: border ?? this.border,
       shadow: shadow ?? this.shadow,
       primary: primary ?? this.primary,
@@ -114,6 +120,7 @@ class PoplyColors extends ThemeExtension<PoplyColors> {
       background: Color.lerp(background, other.background, t)!,
       card: Color.lerp(card, other.card, t)!,
       text: Color.lerp(text, other.text, t)!,
+      textMuted: Color.lerp(textMuted, other.textMuted, t)!,
       border: Color.lerp(border, other.border, t)!,
       shadow: Color.lerp(shadow, other.shadow, t)!,
       primary: Color.lerp(primary, other.primary, t)!,

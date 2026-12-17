@@ -22,14 +22,18 @@ Built with Flutter as a learning project, focused on REST API consumption, state
 
 ## Design System
 
-Neo-brutalist style with pastel colors, bold Syne typography, solid black borders and offset shadows.
+Neo-brutalist style with a collector's-notebook feel ("Paper & Ink" palette): cream paper, indigo ink instead of pure black, sticker-like colors, bold Syne typography, solid borders and offset shadows. All colors live in `lib/core/theme/app_colors.dart`.
 
-| Token | Value |
-|---|---|
-| Primary | `#FF5C8A` |
-| Accent | `#FFD84D` |
-| Light background | `#FAFAF7` |
-| Dark background | `#0F0F13` |
+| Token | Light | Dark |
+|---|---|---|
+| Background | `#FBF5E9` | `#16132B` |
+| Card | `#F2E8D2` | `#252140` |
+| Text | `#1F1B3A` | `#FBF5E9` |
+| Border | `#1F1B3A` | `#0A0816` |
+| Shadow | `#1F1B3A` | `#FF6A3D` |
+| Primary | `#FF6A3D` | `#FF6A3D` |
+| Accent | `#FFC83D` | `#FFC83D` |
+| Movies · Series · Books · Music | `#FFC6AE` · `#C3CBFF` · `#CDE5B0` · `#E3CCFF` | same |
 
 ## Status
 
