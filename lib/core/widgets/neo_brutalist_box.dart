@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../theme/poply_colors.dart';
+
+/// Caixa base do estilo neo-brutalist: borda sólida e sombra deslocada
+/// sem blur. As cores vêm do tema, então funcionam no light e no dark.
 class NeoBrutalistBox extends StatelessWidget {
   const NeoBrutalistBox({
     super.key,
@@ -11,27 +15,31 @@ class NeoBrutalistBox extends StatelessWidget {
   });
 
   final Widget child;
+
+  /// Cor de fundo. Se não for passada, usa a cor de card do tema.
   final Color? backgroundColor;
   final EdgeInsetsGeometry padding;
   final double borderRadius;
   final Offset shadowOffset;
 
+  /// Espessura da borda, igual em todo o app.
+  static const double borderWidth = 2.5;
+
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.poplyColors;
 
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: backgroundColor ?? colorScheme.surface,
+        color: backgroundColor ?? colors.card,
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: colorScheme.outline, width: 2.5),
+        border: Border.all(color: colors.border, width: borderWidth),
         boxShadow: [
           BoxShadow(
-            color: colorScheme.shadow,
+            color: colors.shadow,
             offset: shadowOffset,
-            blurRadius:
-                0,
+            blurRadius: 0, // sem blur: a sombra é um bloco sólido
           ),
         ],
       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/poply_colors.dart';
 import '../../../../core/widgets/neo_brutalist_box.dart';
 import '../../data/movie.dart';
 
@@ -12,9 +12,10 @@ class MovieCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final colors = context.poplyColors;
 
     return NeoBrutalistBox(
-      backgroundColor: AppColors.moviesPastel,
+      backgroundColor: colors.movies,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -22,14 +23,11 @@ class MovieCard extends StatelessWidget {
             width: 70,
             height: 100,
             decoration: BoxDecoration(
-              color: AppColors.lightCard,
+              color: colors.card,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.borderLight, width: 2),
+              border: Border.all(color: colors.onPastel, width: 2),
             ),
-            child: const Icon(
-              Icons.movie_outlined,
-              color: AppColors.borderLight,
-            ),
+            child: Icon(Icons.movie_outlined, color: colors.text),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -41,7 +39,7 @@ class MovieCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.titleLarge?.copyWith(
-                    color: AppColors.lightText,
+                    color: colors.onPastel,
                     fontSize: 18,
                   ),
                 ),
@@ -51,7 +49,7 @@ class MovieCard extends StatelessWidget {
                     Text(
                       movie.year,
                       style: textTheme.bodyMedium?.copyWith(
-                        color: AppColors.lightText,
+                        color: colors.onPastel,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -64,7 +62,7 @@ class MovieCard extends StatelessWidget {
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.lightText,
+                    color: colors.onPastel,
                     fontSize: 13,
                   ),
                 ),
@@ -84,19 +82,20 @@ class _RatingBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.poplyColors;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
       decoration: BoxDecoration(
-        color: AppColors.accent,
+        color: colors.accent,
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: AppColors.borderLight, width: 2),
+        border: Border.all(color: colors.onPastel, width: 2),
       ),
       child: Text(
         '★ ${rating.toStringAsFixed(1)}',
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: AppColors.lightText,
-          fontSize: 12,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.labelLarge?.copyWith(color: colors.onPastel, fontSize: 12),
       ),
     );
   }

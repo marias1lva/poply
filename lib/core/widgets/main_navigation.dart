@@ -6,7 +6,10 @@ import '../../features/music/presentation/screens/music_screen.dart';
 import '../../features/series/presentation/screens/series_screen.dart';
 
 class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
+  const MainNavigation({super.key, required this.onToggleTheme});
+
+  /// Chamado quando o usuário toca no botão de sol/lua.
+  final VoidCallback onToggleTheme;
 
   @override
   State<MainNavigation> createState() => _MainNavigationState();
@@ -24,11 +27,23 @@ class _MainNavigationState extends State<MainNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _screens,
+      appBar: AppBar(
+        title: const Text('Poply'),
+        actions: [
+          IconButton(
+            onPressed: widget.onToggleTheme,
+            // Mostra o ícone do modo para o qual o botão vai levar.
+            icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
+            tooltip: isDark
+                ? 'Mudar para modo claro'
+                : 'Mudar para modo escuro',
+          ),
+        ],
       ),
+      body: IndexedStack(index: _selectedIndex, children: _screens),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
