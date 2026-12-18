@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../../features/books/presentation/screens/books_screen.dart';
-import '../../features/movies/presentation/screens/movies_screen.dart';
-import '../../features/music/presentation/screens/music_screen.dart';
-import '../../features/series/presentation/screens/series_screen.dart';
+import '../../features/collection/presentation/screens/collection_screen.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/search/presentation/screens/search_screen.dart';
+import '../theme/theme_controller.dart';
+import 'poply_nav_bar.dart';
 
+/// "Casca" do app: a barra de baixo e as 4 telas principais.
 class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key, required this.onToggleTheme});
+  const MainNavigation({super.key, required this.themeController});
 
-  /// Chamado quando o usuário toca no botão de sol/lua.
-  final VoidCallback onToggleTheme;
+  /// Repassado ao Perfil, que leva aos Ajustes.
+  final ThemeController themeController;
 
   @override
   State<MainNavigation> createState() => _MainNavigationState();
@@ -18,59 +21,31 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<MainNavigation> {
   int _selectedIndex = 0;
 
-  static const _screens = [
-    MoviesScreen(),
-    SeriesScreen(),
-    BooksScreen(),
-    MusicScreen(),
+  static const _items = [
+    PoplyNavItem(icon: Icons.home_outlined, label: 'Início'),
+    PoplyNavItem(icon: Icons.search, label: 'Buscar'),
+    PoplyNavItem(icon: Icons.confirmation_number_outlined, label: 'Coleção'),
+    PoplyNavItem(icon: Icons.person_outline, label: 'Perfil'),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Poply'),
-        actions: [
-          IconButton(
-            onPressed: widget.onToggleTheme,
-            // Mostra o ícone do modo para o qual o botão vai levar.
-            icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
-            tooltip: isDark
-                ? 'Mudar para modo claro'
-                : 'Mudar para modo escuro',
-          ),
+      // IndexedStack mantém as 4 telas "vivas" e mostra só a escolhida:
+      // ao voltar para uma aba, ela continua onde estava (ex.: a rolagem).
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: [
+          const HomeScreen(),
+          const SearchScreen(),
+          const CollectionScreen(),
+          ProfileScreen(themeController: widget.themeController),
         ],
       ),
-      body: IndexedStack(index: _selectedIndex, children: _screens),
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: PoplyNavBar(
+        items: _items,
         selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() => _selectedIndex = index);
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.movie_outlined),
-            selectedIcon: Icon(Icons.movie),
-            label: 'Filmes',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.tv_outlined),
-            selectedIcon: Icon(Icons.tv),
-            label: 'Séries',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
-            label: 'Livros',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.music_note_outlined),
-            selectedIcon: Icon(Icons.music_note),
-            label: 'Músicas',
-          ),
-        ],
+        onSelected: (index) => setState(() => _selectedIndex = index),
       ),
     );
   }

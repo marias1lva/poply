@@ -36,7 +36,7 @@ class AppTheme {
       displayLarge: GoogleFonts.syne(fontWeight: FontWeight.w800),
       displayMedium: GoogleFonts.syne(fontWeight: FontWeight.w800),
       headlineLarge: GoogleFonts.syne(fontWeight: FontWeight.w700),
-      headlineMedium: GoogleFonts.syne(fontWeight: FontWeight.w700),
+      headlineMedium: GoogleFonts.syne(fontWeight: FontWeight.w800),
       titleLarge: GoogleFonts.syne(fontWeight: FontWeight.w700),
       // DM Sans para corpo: legível em textos longos e labels.
       bodyLarge: GoogleFonts.dmSans(),
